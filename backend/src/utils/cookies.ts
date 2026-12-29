@@ -4,7 +4,7 @@ import env from "./envConfig.js";
 const cookieBase = {
   httpOnly: true,
   secure: env.NODE_ENV === "production",
-  sameSite: "lax",
+  sameSite: env.NODE_ENV === "production" ? "none" : "lax",
 } as const;
 
 export function assignTokenCookies(
