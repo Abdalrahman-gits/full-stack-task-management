@@ -1,20 +1,15 @@
 import { NavLink } from "react-router";
-import { Settings } from "lucide-react";
-import BookIcon from "@/assets/BookOpen.svg?react";
 import Logo from "@/ui/Logo";
-
-const links = [
-  { path: "/dashboard", icon: BookIcon },
-  { path: "/settings", icon: Settings },
-];
+import Logout from "@/features/auth/components/Logout";
+import { DASHBOARD_LINKS } from "../constants";
 
 function Sidebar() {
   return (
-    <aside className="bg-nav row-span-2 flex w-23.5 flex-col items-center gap-37.75 p-3">
+    <aside className="bg-nav row-span-2 flex w-23.5 flex-col items-center gap-37.75 p-3 max-sm:hidden">
       <Logo dir="col" />
       <nav>
         <ul className="flex flex-col items-center gap-6">
-          {links.map(({ path, icon: Icon }) => (
+          {DASHBOARD_LINKS.map(({ path, icon: Icon }) => (
             <li key={path}>
               <NavLink
                 to={path}
@@ -28,6 +23,8 @@ function Sidebar() {
           ))}
         </ul>
       </nav>
+
+      <Logout />
     </aside>
   );
 }

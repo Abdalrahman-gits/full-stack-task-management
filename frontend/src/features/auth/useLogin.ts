@@ -14,7 +14,7 @@ function useLogin() {
   } = useMutation({
     mutationFn: ({ email, password }: loginInput) => loginApi(email, password),
     onSuccess: (user: User) => {
-      queryClient.setQueryData(["auth", "me"], user);
+      queryClient.setQueryData(["currentUser"], user);
       navigate("/dashboard");
     },
   });

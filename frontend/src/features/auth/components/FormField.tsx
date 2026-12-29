@@ -4,7 +4,7 @@ import type { LucideIcon } from "lucide-react";
 type FormFieldProps = ComponentPropsWithRef<"input"> & {
   id: string;
   label: string;
-  icon: LucideIcon;
+  icon?: LucideIcon;
   error?: string;
   helper?: string;
   startAddon?: ReactNode;
@@ -35,11 +35,11 @@ export default function FormField({
       </label>
 
       <div className="border-subtle bg-card focus-within:border-action focus-within:ring-action/20 flex h-11 items-center gap-3 rounded-lg border px-4 transition focus-within:ring-2">
-        <Icon className="text-muted size-[18px] shrink-0" />
+        {Icon && <Icon className="text-muted size-[18px] shrink-0" />}
 
-        {startAddon ? (
+        {startAddon && (
           <div className="flex shrink-0 items-center gap-2">{startAddon}</div>
-        ) : null}
+        )}
 
         <input
           id={id}
