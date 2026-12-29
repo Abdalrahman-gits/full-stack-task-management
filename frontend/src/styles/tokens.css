@@ -81,6 +81,24 @@
   --color-icon: var(--icon);
   --color-action: var(--action);
   --color-action-secondary: var(--action-secondary);
+
+  /* shadcn/base-ui primitives mapped onto OCTOM tokens */
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--action);
+  --color-primary-foreground: var(--color-neutral-white);
+  --color-secondary: var(--subtle);
+  --color-secondary-foreground: var(--ink);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--subtle);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--color-presence-busy);
+  --color-destructive-foreground: var(--color-neutral-white);
+  --color-border: var(--subtle);
+  --color-ring: var(--action);
 }
 
 :root {

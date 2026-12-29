@@ -6,7 +6,7 @@ const taskSchema = z.object({
   title: z.string(),
   status: z.enum(TASK_STATUSES).default("todo"),
   description: z.string().optional(),
-  dueDate: z.date().optional(),
+  dueDate: z.coerce.date().optional(),
 });
 
 export function validateCreateTask(task: Omit<ITask, "userId">) {

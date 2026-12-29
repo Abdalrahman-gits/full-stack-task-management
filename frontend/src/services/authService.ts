@@ -39,3 +39,8 @@ export async function getMe(): Promise<User> {
   const { data } = await api.get<UserResponse>("/users/me");
   return data.data.user;
 }
+
+export async function logout(): Promise<void> {
+  const { data } = await api.post("/users/logout");
+  return data.data.user;
+}

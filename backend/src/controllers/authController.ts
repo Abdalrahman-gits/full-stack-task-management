@@ -152,3 +152,19 @@ export const protect: RequestHandler = async function (req, _res, next) {
   // 5) Call next()
   next();
 };
+
+export const logout: RequestHandler = async function (req, res) {
+  const { refreshToken } = req.cookies;
+
+  if (refreshToken) {
+    const hashedToken = crypto
+      .createHash("sha256")
+      .update(refreshToken)
+      .digest("hex");
+
+    await Session.deleteOne({ refreshToken: hashedToken });
+  }
+
+  clearTokenCookies(res);
+  res.status(204).end();
+};

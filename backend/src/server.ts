@@ -23,7 +23,7 @@ mongoose
   })
   .catch((err) => {
     console.log("DB Failed to connect, ERR: ", err);
-    process.exit(1);
+    server.close(() => process.exit(1));
   });
 
 // 2) Backend server

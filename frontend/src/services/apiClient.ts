@@ -53,3 +53,11 @@ export function getApiError(error: unknown): ApiErrorBody | null {
 
   return null;
 }
+
+export function getApiStatus(error: unknown): number | null {
+  if (axios.isAxiosError(error)) {
+    return error.response?.status ?? null;
+  }
+
+  return null;
+}

@@ -15,7 +15,7 @@ function useSignup() {
     mutationFn: (values: SignupInput) =>
       signupApi({ ...values, phone: `0${values.phone}` }),
     onSuccess: (user: User) => {
-      queryClient.setQueryData(["auth", "me"], user);
+      queryClient.setQueryData(["currentUser"], user);
       navigate("/dashboard");
     },
   });
