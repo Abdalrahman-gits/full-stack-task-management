@@ -31,6 +31,8 @@ function TaskToDeleteProvider({ children }: { children: ReactNode }) {
   );
 }
 
+/* eslint-disable react-refresh/only-export-components */
+
 export function useTaskToDelete() {
   const context = useContext(TaskToDeleteContext);
   if (!context)

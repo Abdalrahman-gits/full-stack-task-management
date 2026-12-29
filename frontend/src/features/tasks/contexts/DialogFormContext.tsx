@@ -52,6 +52,8 @@ function DialogFormProvider({ children }: { children: ReactNode }) {
   );
 }
 
+/* eslint-disable react-refresh/only-export-components */
+
 export function useDialogForm() {
   const context = useContext(DialogFormContext);
   if (!context)
