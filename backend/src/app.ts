@@ -9,7 +9,9 @@ import cors from "cors";
 const app = express();
 
 // CORS SETTINGS
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(() => {
+  cors({ origin: process.env.CLIENT_URL, credentials: true });
+});
 
 // Body parser
 app.use(express.json());
