@@ -4,8 +4,14 @@ import userRouter from "./routes/userRouter.js";
 import taskRouter from "./routes/taskRouter.js";
 import { globalErrorController } from "./controllers/errorController.js";
 import AppError from "./utils/appError.js";
+import cors from "cors";
 
 const app = express();
+
+// CORS SETTINGS
+app.use(() => {
+  cors({ origin: process.env.CLIENT_URL, credentials: true });
+});
 
 // Body parser
 app.use(express.json());
