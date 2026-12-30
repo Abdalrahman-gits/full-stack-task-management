@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 function ThemeToggler() {
   const [theme, setTheme] = useState(() => {
     const storedTheme = localStorage.getItem("theme") ?? "light";
-    document.body.className = storedTheme;
+    document.documentElement.classList.toggle("dark", storedTheme === "dark");
     return storedTheme;
   });
 
   useEffect(() => {
-    document.body.className = theme;
+    document.documentElement.classList.toggle("dark", theme === "dark");
     localStorage.setItem("theme", theme);
   }, [theme]);
 

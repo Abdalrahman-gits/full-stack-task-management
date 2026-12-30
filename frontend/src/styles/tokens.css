@@ -116,7 +116,7 @@
   --action-secondary: var(--color-accent-cyan);
 }
 
-:root body.dark {
+:root.dark {
   color-scheme: dark;
 
   --canvas: var(--color-neutral-canvas-dark);
