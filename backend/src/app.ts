@@ -10,7 +10,15 @@ import connectDB from "./db.js";
 const app = express();
 
 // CORS SETTINGS
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(
+  cors({
+    origin:
+      process.env.NODE_ENV === "production"
+        ? process.env.CLIENT_URL
+        : "http://localhost:5173",
+    credentials: true,
+  }),
+);
 
 // DB Connection
 app.use(async (_req, _res, next) => {
