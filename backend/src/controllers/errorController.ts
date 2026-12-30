@@ -19,6 +19,7 @@ function sendDevError(err: ErrorType, res: Response) {
 }
 
 function sendProdError(err: ErrorType, res: Response) {
+  console.log("global err: ", err);
   if (err.isOperational) {
     res.status(err.statusCode).json({
       status: err.status,
