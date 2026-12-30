@@ -5,11 +5,22 @@ import taskRouter from "./routes/taskRouter.js";
 import { globalErrorController } from "./controllers/errorController.js";
 import AppError from "./utils/appError.js";
 import cors from "cors";
+import connectDB from "./db.js";
 
 const app = express();
 
 // CORS SETTINGS
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+
+// DB Connection
+app.use(async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 // Body parser
 app.use(express.json());
